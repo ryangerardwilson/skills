@@ -12,7 +12,7 @@ Pick the tier that fits.
 
 | Tier | Fits when | Do |
 |---|---|---|
-| Skip | No change to behaviour or to a performance-critical path, and no new or changed entity, field, stored or cached state, module, cross-module call, query, endpoint, shared type, public interface, component, screen, flow, test, external dependency, spec, or doc. Examples: styling that uses existing tokens and components, a comment, an internal rename. | Stop. Apply nothing from this skill and do not mention it. |
+| Skip | No change to behaviour or to a performance-critical path, and no new or changed entity, field, stored or cached state, module, cross-module call, query, endpoint, shared type, public interface, component, screen, flow, test, external dependency, infrastructure, spec, or doc. Examples: styling that uses existing tokens and components, a comment, an internal rename. | Stop. Apply nothing from this skill and do not mention it. |
 | Inline | The change touches one or two areas in a handful of files. | Route (step 2) and apply the routed sections yourself. No subagents. |
 | Orchestrate | A feature spanning several modules, a schema redesign, or a review of a large diff. | Route (step 2), then delegate (step 4). |
 | Audit | Checking or fixing an existing codebase, test suite, or docs tree against these rules. | Follow step 5. |
@@ -33,14 +33,14 @@ Unsure between Skip and Inline: choose Inline. Unsure between Inline and Orchest
 | adds or alters a component, screen, form, or user flow | UI |
 | adds or alters tests, fixes a bug, or changes behaviour that existing tests cover | TS |
 | adds or alters an entity, a status value, a user flow, an external dependency, configuration, or the setup, seed, or reset commands | LD |
-| adds, removes, or alters observable behaviour, or touches `openspec/`, `README.md`, `docs/`, or any Markdown file | DC |
+| adds, removes, or alters observable behaviour or the infrastructure of a deployed environment, or touches `openspec/`, `README.md`, `docs/`, or any Markdown file | DC |
 
 Apply only the routed sections.
 
 - **Writing code:** apply the MUST rules of each routed section. Consult its SHOULD rules only when you are designing something new in that area.
 - **Reviewing:** apply both MUST and SHOULD rules of each routed section.
 
-**Order.** When several sections are routed, apply them in the order a change is made: the spec rules first (DC-1 to DC-5), then PF, DM, SO, BD, DA, AP, TY, UI, TS, LD, and the docs rules last (DC-6 to DC-13). Under PF, read the budget and take the baseline measurement before changing any code, and take the second measurement once the change is complete.
+**Order.** When several sections are routed, apply them in the order a change is made: the spec rules first (DC-1 to DC-5), then PF, DM, SO, BD, DA, AP, TY, UI, TS, LD, and the docs rules last (DC-6 to DC-14). Under PF, read the budget and take the baseline measurement before changing any code, and take the second measurement once the change is complete.
 
 **Precedence.** A stated requirement or performance budget outranks a structural rule, except DA-2 and DA-3, which have no exceptions. A MUST outranks a SHOULD. When two MUST rules conflict, stop and ask.
 
@@ -83,7 +83,7 @@ Find in parallel, fix in sequence. Finding follows step 4 across every section. 
   5. UI.
   6. TS, the remaining rules.
   7. LD.
-  8. DC-6 to DC-13, once, at the end.
+  8. DC-6 to DC-14, once, at the end.
 - **Earlier sections are frozen.** A fix under one section satisfies every MUST of the sections already completed. If it cannot, stop and ask.
 - **Fixes preserve behaviour.** A fix that would change observable behaviour is not an audit fix. Raise an OpenSpec change for it (DC-2).
 - **Remove before repair.** Within a section, first apply the rules that delete or merge (DM-1, DM-2, DM-12, SO-8, BD-9, BD-10, DA-1, TY-1, TY-16, UI-2, TS-7, TS-10, TS-14, TS-20, DC-8, DC-10, DC-11), then the rules that correct what remains. PF-5 still applies.
@@ -325,21 +325,22 @@ MUST
 - **DC-5** Where code and spec disagree, the spec is right until a change says otherwise. Fix the code or raise a change; never edit the spec to match the code.
 - **DC-6** The repository root has exactly one Markdown file, `README.md`, plus an optional `LICENSE.md`. Every other doc lives under `docs/`.
 - **DC-7** `README.md` holds exactly four things, in order: an opening sentence on what the system does and who it is for, Quick start, Usage, and a link to `docs/index.md`. Plain language, with commands that work on a clean checkout.
-- **DC-8** `docs/` holds exactly five files and nothing else: `index.md`, `local-development.md`, `architecture.md`, `deployment.md`, `operations.md`. `index.md` is a router with no detail of its own: one line per doc saying what question it answers, plus links to `openspec/specs/` and `openapi/openapi.yaml`.
-- **DC-9** Every topic has one home, by scope. `local-development.md`: setup, running, seeding, testing, and conventions. `architecture.md`: how the system is built. `deployment.md`: building, configuring, and releasing. `operations.md`: monitoring, backup and restore, rollback, and known failure modes. Content that fits none of these does not belong in the docs.
+- **DC-8** `docs/` holds exactly five files, plus an optional `infrastructure.md`, and nothing else: `index.md`, `local-development.md`, `architecture.md`, `deployment.md`, `operations.md`. `index.md` is a router with no detail of its own: one line per doc saying what question it answers, plus links to `openspec/specs/` and `openapi/openapi.yaml`.
+- **DC-9** Every topic has one home, by scope. `local-development.md`: setup, running, seeding, testing, and conventions. `architecture.md`: how the system is built. `deployment.md`: building, configuring, and releasing. `operations.md`: monitoring, backup and restore, rollback, and known failure modes. `infrastructure.md`: what each deployed environment runs on. Content that fits none of these does not belong in the docs.
 - **DC-10** The README and docs describe only what exists in the code now. Nothing planned, in progress, or removed; no requirements, plans, roadmaps, changelogs, task logs, or session notes.
 - **DC-11** Every code change updates the README and docs it makes wrong, in the same change. References to removed or renamed code are removed or renamed, and a section left describing nothing is deleted.
 - **DC-12** No secrets, real credentials, or personal machine setup in any doc.
 - **DC-13** `docs/architecture.md` opens with four sections, in order: performance-critical paths with their budgets, data model, state ownership, boundaries and dependency direction. Every statement in it is checked against the code before it is written and is true of the code now. Nothing misstated, overstated, or aspirational; where the code falls short of PF, DM, SO, or BD, the doc says so plainly.
+- **DC-14** `docs/infrastructure.md`, where present, has one section per deployed environment, each detailing what that environment runs on: hosting and region, compute, data stores, storage, networking, and third-party services. Every statement in it is checked against the infrastructure configuration and is true of it now, and a change to an environment's infrastructure updates it in the same change.
 
 SHOULD
-- **DC-14** One capability per spec folder, named as in the data model.
-- **DC-15** A change is small enough to implement and archive in one piece of work; otherwise split it.
-- **DC-16** The reasoning behind a decision goes in the change's design file, not in `docs/`.
-- **DC-17** The README fits in one or two screens; move growth to a doc and link to it.
-- **DC-18** New content goes under a heading in the doc whose scope it fits, never into a new file.
-- **DC-19** Each doc opens with one sentence on what it covers and who needs it, and gives exact paths, commands, and names from the code.
-- **DC-20** Point to code or configuration as the source for values that change, rather than restating them.
+- **DC-15** One capability per spec folder, named as in the data model.
+- **DC-16** A change is small enough to implement and archive in one piece of work; otherwise split it.
+- **DC-17** The reasoning behind a decision goes in the change's design file, not in `docs/`.
+- **DC-18** The README fits in one or two screens; move growth to a doc and link to it.
+- **DC-19** New content goes under a heading in the doc whose scope it fits, never into a new file.
+- **DC-20** Each doc opens with one sentence on what it covers and who needs it, and gives exact paths, commands, and names from the code.
+- **DC-21** Point to code or configuration as the source for values that change, rather than restating them.
 
 ## Reporting
 
