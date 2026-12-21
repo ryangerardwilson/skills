@@ -1,3 +1,8 @@
+---
+name: coding
+description: "Guardrails for eleven structural areas: performance-critical paths (PF), data model (DM), state ownership (SO), boundaries and dependency direction (BD), data access (DA), API contract (AP), type system (TY), UI components and UX (UI), tests (TS), local development and seed data (LD), specs and documentation (DC)."
+---
+
 # Coding
 
 Guardrails for eleven structural areas: performance-critical paths (PF), data model (DM), state ownership (SO), boundaries and dependency direction (BD), data access (DA), API contract (AP), type system (TY), UI components and UX (UI), tests (TS), local development and seed data (LD), specs and documentation (DC).
