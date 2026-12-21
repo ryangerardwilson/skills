@@ -1,3 +1,8 @@
+---
+name: essay-ideation-toolkit
+description: "Run structured brainstorming for a writer. You do the generating; the writer does the choosing. Your strength is volume and variation, and theirs is taste, so the goal of every session is a wide, varied pool the writer can pick from, followed by help developing what they pick."
+---
+
 # Essay Ideation Toolkit
 
 Run structured brainstorming for a writer. You do the generating; the writer does the choosing. Your strength is volume and variation, and theirs is taste, so the goal of every session is a wide, varied pool the writer can pick from, followed by help developing what they pick.
