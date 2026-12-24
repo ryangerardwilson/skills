@@ -5,8 +5,9 @@ Shared skills for Claude Code, Grok Build, and Codex.
 `main` on https://github.com/ryangerardwilson/skills is the source of truth.
 Every skill lives once, at `plugins/r2d2-skills/skills/<name>/SKILL.md`, inside
 one plugin named `r2d2-skills`. The marketplace name stays `skills`. The
-`r2d2 skills` screen creates, edits, and deletes skills and pushes each change
-to `main`. Hosts pick up a change when they refresh this marketplace.
+`mf cockpit skills` screen creates, edits, and deletes skills and pushes each change
+to `main` (and `mf cockpit skills sync` publishes public and private skills into
+`~/.agents/skills`). Hosts pick up a change when they refresh this marketplace.
 
 ## Install
 
